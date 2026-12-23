@@ -736,6 +736,23 @@ app-header {
     justify-self: center;
   }
 
+  /* Stacked hero: the front phone sits in flow so it sets the height;
+     a fixed vw height let the phones spill over the facts strip on iPad. */
+  .hero-phones {
+    height: auto;
+    width: min(100%, 560px);
+    justify-self: center;
+    padding-bottom: 56px;
+  }
+
+  .hero-phones .phone--front {
+    position: relative;
+  }
+
+  .phone--back {
+    top: 40px;
+  }
+
   .privacy-grid,
   .plan-grid {
     grid-template-columns: 1fr;
@@ -750,10 +767,6 @@ app-header {
   /* The nav is hidden, so its sibling rule must not hold the badge on the left. */
   .header-nav + .app-store-badge {
     margin-left: auto;
-  }
-
-  .hero-phones {
-    height: 430px;
   }
 
   .phone--back {
