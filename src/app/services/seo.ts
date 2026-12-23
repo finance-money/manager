@@ -1,8 +1,8 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
-export const SITE_URL = 'https://finance-money.github.io/manager';
-const SITE_NAME = 'Finance: Money Manager';
+export const SITE_URL = 'https://fimono.app';
+const SITE_NAME = 'Fimono';
 
 export interface SeoData {
   /** Full <title> text. */
@@ -25,7 +25,9 @@ export class Seo {
   private readonly doc = inject(DOCUMENT);
 
   update({ title, description, path }: SeoData): void {
-    const url = path ? `${SITE_URL}/${path}` : `${SITE_URL}/`;
+    // Trailing slash: GitHub Pages serves prerendered pages as folders and
+    // redirects /support to /support/, so the canonical must match the final URL.
+    const url = path ? `${SITE_URL}/${path}/` : `${SITE_URL}/`;
 
     this.setJsonLd([]);
     this.title.setTitle(title);

@@ -31,7 +31,8 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npx ng build --base-href "/${{ github.event.repository.name }}/"
+        # Custom domain (fimono.app, see public/CNAME) serves from the root.
+        run: npx ng build --base-href "/"
 
       - name: Copy index.html to 404.html for SPA routing
         run: cp dist/finance-web/browser/index.html dist/finance-web/browser/404.html

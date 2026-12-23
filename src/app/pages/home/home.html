@@ -5,7 +5,7 @@
       <img class="hero-icon" src="app-icon.webp" alt="" width="88" height="88" />
       <h1>Money tracking that takes seconds</h1>
       <p class="hero-lede">
-        {{ app.name }} keeps your spending, budgets, and net worth in one place. Log a day’s expenses by typing one sentence.
+        {{ app.shortName }} keeps your spending, budgets, and net worth in one place. Log a day’s expenses by typing one sentence.
       </p>
       <div class="hero-actions">
         <a class="app-store-badge app-store-badge--lg" [href]="app.appStoreUrl" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
@@ -20,7 +20,7 @@
         <img src="screens/budget.webp" alt="" width="640" height="1391" />
       </figure>
       <figure class="phone phone--front">
-        <img src="screens/overview.webp" alt="Finance overview screen with net worth and monthly budget" width="640" height="1391" fetchpriority="high" />
+        <img src="screens/overview.webp" alt="Fimono overview screen with net worth and monthly budget" width="640" height="1391" fetchpriority="high" />
       </figure>
     </div>
   </section>
@@ -87,7 +87,7 @@
         </ul>
       </div>
       <div class="plan plan--plus">
-        <h3>Finance Plus</h3>
+        <h3>{{ app.plusName }}</h3>
         <ul>
           <li>Everything in Free</li>
           <li>iCloud Sync across iPhone and iPad</li>

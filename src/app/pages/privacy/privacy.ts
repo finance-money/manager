@@ -8,9 +8,9 @@ import { Seo } from '../../services/seo';
 export class Privacy {
   constructor() {
     inject(Seo).update({
-      title: 'Finance: Money Manager | Privacy Policy',
+      title: 'Fimono | Privacy Policy',
       description:
-        'How Finance handles your data: a local-first personal finance app with optional iCloud Sync. Learn what is stored and how it is used.',
+        'How Fimono handles your data: a local-first personal finance app with optional iCloud Sync. Learn what is stored and how it is used.',
       path: 'privacy',
     });
   }

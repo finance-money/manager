@@ -78,12 +78,12 @@ export class Home {
 
   readonly faqs: Faq[] = [
     {
-      q: 'Is Finance free?',
-      a: 'Yes. Budgets, goals, trips, recurring bills, and up to 5 accounts are free. Finance Plus adds iCloud Sync and unlimited accounts.',
+      q: 'Is Fimono free?',
+      a: 'Yes. Budgets, goals, trips, recurring bills, and up to 5 accounts are free. Fimono Plus adds iCloud Sync and unlimited accounts.',
     },
     {
       q: 'Do I need to connect my bank?',
-      a: 'No. You log transactions yourself or with the Assistant. Finance never asks for bank logins.',
+      a: 'No. You log transactions yourself or with the Assistant. Fimono never asks for bank logins.',
     },
     {
       q: 'Where is my data stored?',
@@ -91,7 +91,7 @@ export class Home {
     },
     {
       q: 'Does it work on iPad?',
-      a: 'Yes. Finance runs on iPhone and iPad, and Finance Plus keeps them in sync.',
+      a: 'Yes. Fimono runs on iPhone and iPad, and Fimono Plus keeps them in sync.',
     },
     {
       q: 'Can I export my data?',
@@ -102,7 +102,7 @@ export class Home {
   constructor() {
     const seo = inject(Seo);
     seo.update({
-      title: `${APP.name} | Budget & Expense Tracker for iPhone`,
+      title: `${APP.shortName}: Budget & Expense Tracker for iPhone`,
       description:
         'Track spending, budgets, and net worth on iPhone. Log expenses by typing a sentence. No bank login, no ads, and your data stays on your device.',
       path: '',
