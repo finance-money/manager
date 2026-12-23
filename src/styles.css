@@ -8,7 +8,7 @@
   --faint: #7a8290;
   --line: rgba(255, 255, 255, 0.12);
   --line-strong: rgba(255, 255, 255, 0.22);
-  --accent: #4ade80;
+  --accent: #7dd3a8;
   --radius-sm: 12px;
   --radius-lg: 22px;
   --gutter: max(clamp(20px, 6vw, 96px), calc((100vw - 960px) / 2));
@@ -399,9 +399,9 @@ app-header {
 
 .eyebrow {
   margin-bottom: 10px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -412,7 +412,7 @@ app-header {
   padding: 7px;
   background: #1a1d1c;
   border: 1px solid var(--line-strong);
-  box-shadow: 0 30px 80px -20px rgba(74, 222, 128, 0.18), 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 30px 80px -20px rgba(125, 211, 168, 0.18), 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
 .phone img {
@@ -438,7 +438,7 @@ app-header {
   inset: -10% -30% auto auto;
   width: 640px;
   height: 640px;
-  background: radial-gradient(closest-side, rgba(74, 222, 128, 0.16), transparent);
+  background: radial-gradient(closest-side, rgba(125, 211, 168, 0.16), transparent);
   pointer-events: none;
   z-index: -1;
 }
@@ -645,8 +645,8 @@ app-header {
 }
 
 .plan--plus {
-  border-color: rgba(74, 222, 128, 0.45);
-  background: linear-gradient(160deg, rgba(74, 222, 128, 0.1), var(--bg-surface) 60%);
+  border-color: rgba(125, 211, 168, 0.45);
+  background: linear-gradient(160deg, rgba(125, 211, 168, 0.1), var(--bg-surface) 60%);
 }
 
 .plan h3 {
