@@ -1,0 +1,120 @@
+<main class="home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy" reveal>
+      <img class="hero-icon" src="app-icon.webp" alt="" width="88" height="88" />
+      <h1>Money tracking that takes seconds</h1>
+      <p class="hero-lede">
+        {{ app.name }} keeps your spending, budgets, and net worth in one place. Log a day’s expenses by typing one sentence.
+      </p>
+      <div class="hero-actions">
+        <a class="app-store-badge app-store-badge--lg" [href]="app.appStoreUrl" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
+          <img src="badges/app-store.svg" alt="Download on the App Store" width="160" height="54" />
+        </a>
+        <span class="hero-note">iPhone & iPad · Free</span>
+      </div>
+    </div>
+
+    <div class="hero-phones" reveal="120">
+      <figure class="phone phone--back">
+        <img src="screens/budget.webp" alt="" width="640" height="1391" />
+      </figure>
+      <figure class="phone phone--front">
+        <img src="screens/overview.webp" alt="Finance overview screen with net worth and monthly budget" width="640" height="1391" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <ul class="facts" aria-label="Highlights">
+    @for (fact of facts; track fact) {
+      <li>{{ fact }}</li>
+    }
+  </ul>
+
+  <!-- Features -->
+  @for (f of features; track f.id; let odd = $odd) {
+    <section class="feature" [class.feature--flip]="odd" [id]="f.id">
+      <div class="feature-copy" reveal>
+        <p class="eyebrow">{{ f.eyebrow }}</p>
+        <h2>{{ f.title }}</h2>
+        <p class="feature-body">{{ f.body }}</p>
+        <ul class="feature-points">
+          @for (p of f.points; track p) {
+            <li>{{ p }}</li>
+          }
+        </ul>
+      </div>
+      <figure class="phone feature-phone" reveal="80">
+        <img [src]="'screens/' + f.screen + '.webp'" [alt]="f.alt" width="640" height="1391" loading="lazy" />
+      </figure>
+    </section>
+  }
+
+  <!-- Dark mode -->
+  <section class="duo" reveal>
+    <div class="duo-copy">
+      <p class="eyebrow">Personalize</p>
+      <h2>Looks right in light or dark</h2>
+    </div>
+    <div class="duo-phones">
+      <figure class="phone"><img src="screens/categories.webp" alt="Where It Went in light mode" width="640" height="1391" loading="lazy" /></figure>
+      <figure class="phone"><img src="screens/categories-dark.webp" alt="Where It Went in dark mode" width="640" height="1391" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="privacy-band" reveal>
+    <h2>Private by design</h2>
+    <div class="privacy-grid">
+      <div><strong>On your device</strong><span>Your data stays on your iPhone unless you turn on iCloud Sync.</span></div>
+      <div><strong>No bank login</strong><span>Nothing to connect, nothing shared with aggregators.</span></div>
+      <div><strong>No ads or tracking</strong><span>No third-party analytics. Your data is never sold.</span></div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="plans" reveal>
+    <h2>Free to use. Plus when you need it.</h2>
+    <div class="plan-grid">
+      <div class="plan">
+        <h3>Free</h3>
+        <ul>
+          <li>Up to 5 accounts</li>
+          <li>Budgets, goals, and trips</li>
+          <li>Recurring bills and warranty tracking</li>
+          <li>Assistant quick log</li>
+          <li>CSV export and backups</li>
+        </ul>
+      </div>
+      <div class="plan plan--plus">
+        <h3>Finance Plus</h3>
+        <ul>
+          <li>Everything in Free</li>
+          <li>iCloud Sync across iPhone and iPad</li>
+          <li>Unlimited accounts</li>
+          <li>Yearly or one-time lifetime purchase</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" reveal>
+    <h2>Questions</h2>
+    @for (f of faqs; track f.q) {
+      <details>
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+    }
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" reveal>
+    <img src="app-icon.webp" alt="" width="72" height="72" />
+    <h2>Start tracking today</h2>
+    <a class="app-store-badge app-store-badge--lg" [href]="app.appStoreUrl" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
+      <img src="badges/app-store.svg" alt="Download on the App Store" width="160" height="54" />
+    </a>
+  </section>
+</main>

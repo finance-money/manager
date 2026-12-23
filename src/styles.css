@@ -111,9 +111,7 @@ app-header {
 .brand-logo {
   height: 44px;
   width: auto;
-  border-radius: 12px;
-  /* The same light outline as the App Store badge across the header. */
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
 }
 
 .brand-name {
@@ -136,20 +134,25 @@ app-header {
   display: inline-flex;
   flex-shrink: 0;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  transition: transform 0.12s, border-color 0.15s;
+  transition: transform 0.12s;
 }
 
 .app-store-badge:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.9);
 }
 
 .app-store-badge img {
   display: block;
   height: 40px;
   width: auto;
-  border-radius: 10px;
+  /* Same corner as the SVG's own rect (rx 12 on 142x48), so the line hugs it. */
+  border-radius: 8.45% / 25%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+  transition: box-shadow 0.15s;
+}
+
+.app-store-badge:hover img {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
 }
 
 /* ── Inner pages ── */
@@ -354,5 +357,415 @@ app-header {
     flex-direction: column-reverse;
     align-items: center;
     gap: 10px;
+  }
+}
+
+/* ── Header nav ── */
+.header-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 22px;
+  font-size: 0.95rem;
+}
+
+.header-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.header-nav a:hover {
+  color: var(--ink);
+}
+
+.header-nav + .app-store-badge {
+  margin-left: 8px;
+}
+
+/* ── Home ── */
+.home {
+  --phone-radius: 38px;
+  padding: 0 var(--gutter);
+}
+
+.home h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.phone {
+  margin: 0;
+  border-radius: var(--phone-radius);
+  padding: 7px;
+  background: #1a1d1c;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 80px -20px rgba(74, 222, 128, 0.18), 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--phone-radius) - 7px);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 64px);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -10% -30% auto auto;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(closest-side, rgba(74, 222, 128, 0.16), transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-icon {
+  border-radius: 20px;
+  margin-bottom: 26px;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+.hero-lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+  color: var(--muted);
+  max-width: 34rem;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.hero-actions .app-store-badge,
+.cta .app-store-badge {
+  margin-left: 0;
+}
+
+.app-store-badge--lg img {
+  height: 54px;
+}
+
+.hero-note {
+  color: var(--faint);
+  font-size: 0.92rem;
+}
+
+.hero-phones {
+  position: relative;
+  height: clamp(460px, 48vw, 620px);
+}
+
+.hero-phones .phone {
+  position: absolute;
+  width: min(290px, 55%);
+}
+
+.phone--front {
+  left: 8%;
+  top: 0;
+  z-index: 2;
+}
+
+.phone--back {
+  right: 4%;
+  top: 9%;
+  opacity: 0.55;
+  transform: rotate(5deg);
+}
+
+/* Facts strip */
+.facts {
+  list-style: none;
+  margin: 0 0 clamp(40px, 6vw, 80px);
+  padding: 18px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 28px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.facts li::before {
+  content: '✓';
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+/* Feature rows */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: center;
+  gap: clamp(32px, 7vw, 100px);
+  padding: clamp(28px, 4vw, 48px) 0;
+  max-width: 900px;
+  margin: 0 auto;
+  scroll-margin-top: 100px;
+}
+
+.feature--flip {
+  grid-template-columns: 250px minmax(0, 1fr);
+}
+
+.feature--flip .feature-copy {
+  order: 2;
+}
+
+.feature-body {
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 32rem;
+  margin-bottom: 20px;
+}
+
+.feature-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.feature-points li {
+  display: flex;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+.feature-points li::before {
+  content: '';
+  flex: none;
+  margin-top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Light / dark */
+.duo {
+  padding: clamp(48px, 6vw, 80px) 0;
+  text-align: center;
+}
+
+.duo-phones {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 40px);
+  margin-top: 28px;
+}
+
+.duo-phones .phone {
+  width: min(260px, 44vw);
+}
+
+/* Privacy band */
+.privacy-band,
+.plans,
+.faq {
+  padding: clamp(48px, 6vw, 80px) 0;
+}
+
+.privacy-grid,
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.privacy-grid div {
+  display: grid;
+  gap: 6px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+}
+
+.privacy-grid strong {
+  font-size: 1.05rem;
+}
+
+.privacy-grid span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Plans */
+.plan-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.plan {
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+}
+
+.plan--plus {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: linear-gradient(160deg, rgba(74, 222, 128, 0.1), var(--bg-surface) 60%);
+}
+
+.plan h3 {
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.plan ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
+/* FAQ */
+.faq {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.faq h2 {
+  text-align: center;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+';
+  color: var(--accent);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: '−';
+}
+
+.faq details p {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* CTA */
+.cta {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: clamp(56px, 8vw, 100px) 0;
+  text-align: center;
+}
+
+.cta img:first-child {
+  border-radius: 16px;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .feature,
+  .feature--flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature--flip .feature-copy {
+    order: 0;
+  }
+
+  .feature-phone {
+    width: min(280px, 78vw);
+    justify-self: center;
+  }
+
+  .privacy-grid,
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .header-nav {
+    display: none;
+  }
+
+  .app-store-badge {
+    margin-left: auto;
+  }
+
+  .hero-phones {
+    height: 430px;
+  }
+
+  .phone--back {
+    display: none;
+  }
+
+  .phone--front {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+  }
+
+  .facts {
+    justify-content: flex-start;
   }
 }

@@ -27,6 +27,7 @@ export class Seo {
   update({ title, description, path }: SeoData): void {
     const url = path ? `${SITE_URL}/${path}` : `${SITE_URL}/`;
 
+    this.setJsonLd([]);
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
     this.setCanonical(url);
@@ -36,6 +37,21 @@ export class Seo {
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: SITE_NAME });
+    this.meta.updateTag({ property: 'og:image', content: `${SITE_URL}/og-image.png` });
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'apple-itunes-app', content: 'app-id=6802087186' });
+  }
+
+  /** Replaces this site's JSON-LD blocks; baked into the prerendered HTML. */
+  setJsonLd(data: object[]): void {
+    this.doc.head.querySelectorAll('script[data-seo-jsonld]').forEach((n) => n.remove());
+    for (const item of data) {
+      const script = this.doc.createElement('script');
+      script.setAttribute('type', 'application/ld+json');
+      script.setAttribute('data-seo-jsonld', '');
+      script.textContent = JSON.stringify(item);
+      this.doc.head.appendChild(script);
+    }
   }
 
   private setCanonical(url: string): void {

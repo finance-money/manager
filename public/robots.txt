@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://finance-money.github.io/manager/sitemap.xml

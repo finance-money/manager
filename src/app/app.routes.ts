@@ -1,22 +1,13 @@
 import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+import { Privacy } from './pages/privacy/privacy';
+import { Terms } from './pages/terms/terms';
+import { Support } from './pages/support/support';
 
 export const routes: Routes = [
-  {
-    path: '',
-    redirectTo: 'support',
-    pathMatch: 'full',
-  },
-  {
-    path: 'privacy',
-    loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
-  },
-  {
-    path: 'terms',
-    loadComponent: () => import('./pages/terms/terms').then((m) => m.Terms),
-  },
-  {
-    path: 'support',
-    loadComponent: () => import('./pages/support/support').then((m) => m.Support),
-  },
-  { path: '**', redirectTo: 'support' },
+  { path: '', component: Home },
+  { path: 'privacy', component: Privacy },
+  { path: 'terms', component: Terms },
+  { path: 'support', component: Support },
+  { path: '**', redirectTo: '' },
 ];
