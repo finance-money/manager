@@ -747,7 +747,8 @@ app-header {
     display: none;
   }
 
-  .app-store-badge {
+  /* The nav is hidden, so its sibling rule must not hold the badge on the left. */
+  .header-nav + .app-store-badge {
     margin-left: auto;
   }
 
