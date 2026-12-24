@@ -4,7 +4,7 @@
     <span class="brand-name">Fimono<span class="brand-suffix">: Money Manager</span></span>
   </a>
   <nav class="header-nav" aria-label="Main">
-    <a routerLink="/" fragment="assistant">Features</a>
+    <a [routerLink]="features().path" [fragment]="features().fragment">Features</a>
     <a routerLink="/support">Support</a>
   </nav>
   <!-- Apple's official badge, the same file and treatment as Teiki's site. -->

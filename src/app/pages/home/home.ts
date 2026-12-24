@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, afterNextRender, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { APP } from '../../app-info';
 import { Reveal } from '../../directives/reveal';
 import { Seo, SITE_URL } from '../../services/seo';
@@ -20,11 +21,14 @@ interface Faq {
 
 @Component({
   selector: 'app-home',
-  imports: [Reveal],
+  imports: [Reveal, RouterLink],
   templateUrl: './home.html',
 })
 export class Home {
   readonly app = APP;
+
+  /** Offers the peso page to devices on Philippine time. No IP lookup. */
+  readonly showsPhilippinesLink = signal(false);
 
   readonly facts = ['No ads', 'No bank login', 'Data stays on your iPhone', 'Free to start'];
 
@@ -100,6 +104,12 @@ export class Home {
   ];
 
   constructor() {
+    // In the browser only: the prerendered page is the same for everyone.
+    afterNextRender(() => {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      this.showsPhilippinesLink.set(zone === 'Asia/Manila');
+    });
+
     const seo = inject(Seo);
     seo.update({
       title: `${APP.shortName}: Budget & Expense Tracker for iPhone`,

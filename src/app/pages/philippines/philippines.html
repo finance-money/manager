@@ -1,0 +1,72 @@
+<main class="home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy" reveal>
+      <img class="hero-icon" src="app-icon.webp" alt="" width="88" height="88" />
+      <h1>Expense tracker for the Philippines</h1>
+      <p class="hero-lede">GCash, bank, cash, and credit cards in one place, all in pesos.</p>
+      <div class="hero-actions">
+        <a class="app-store-badge app-store-badge--lg" [href]="app.appStoreUrl" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
+          <img src="badges/app-store.svg" alt="Download on the App Store" width="160" height="54" />
+        </a>
+        <span class="hero-note">iPhone & iPad · Free</span>
+      </div>
+    </div>
+
+    <div class="hero-phones" reveal="120">
+      <figure class="phone phone--back">
+        <img src="screens/ph-categories.webp" alt="" width="640" height="1392" />
+      </figure>
+      <figure class="phone phone--front">
+        <img src="screens/ph-overview.webp" alt="Fimono overview screen with net worth and monthly budget in pesos" width="640" height="1392" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <ul class="facts" aria-label="Highlights">
+    @for (fact of facts; track fact) {
+      <li>{{ fact }}</li>
+    }
+  </ul>
+
+  <!-- Features -->
+  @for (f of features; track f.id; let odd = $odd) {
+    <section class="feature" [class.feature--flip]="odd" [id]="f.id">
+      <div class="feature-copy" reveal>
+        <p class="eyebrow">{{ f.eyebrow }}</p>
+        <h2>{{ f.title }}</h2>
+        <p class="feature-body">{{ f.body }}</p>
+      </div>
+      <figure class="phone feature-phone" reveal="80">
+        <img [src]="'screens/' + f.screen + '.webp'" [alt]="f.alt" width="640" height="1392" loading="lazy" />
+      </figure>
+    </section>
+  }
+
+  <!-- Bills -->
+  <section class="callout" reveal>
+    <h2>Know before you run short</h2>
+    <p>Fimono warns you when an account may not cover an upcoming payment.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" reveal>
+    <h2>Questions</h2>
+    @for (f of faqs; track f.q) {
+      <details>
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+    }
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" reveal>
+    <img src="app-icon.webp" alt="" width="72" height="72" />
+    <h2>Start tracking today</h2>
+    <a class="app-store-badge app-store-badge--lg" [href]="app.appStoreUrl" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
+      <img src="badges/app-store.svg" alt="Download on the App Store" width="160" height="54" />
+    </a>
+    <p class="fine-print">Fimono isn’t affiliated with GCash, Pag-IBIG, or the banks shown.</p>
+  </section>
+</main>

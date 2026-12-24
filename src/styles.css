@@ -707,6 +707,43 @@ app-header {
   color: var(--muted);
 }
 
+/* Philippines page */
+.region-link {
+  display: block;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: 1px solid rgba(125, 211, 168, 0.45);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.region-link:hover {
+  background: var(--bg-hover);
+}
+
+.callout {
+  padding: clamp(40px, 5vw, 64px) 0;
+  text-align: center;
+}
+
+.callout p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.fine-print {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 /* CTA */
 .cta {
   display: grid;
