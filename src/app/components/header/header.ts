@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { appStoreLink } from '../../app-info';
 import { Reveal } from '../../directives/reveal';
 
 @Component({
@@ -10,11 +11,19 @@ import { Reveal } from '../../directives/reveal';
 export class Header {
   private readonly router = inject(Router);
 
-  /** Features opens the ones on the page being read: pesos stay with pesos. */
-  readonly features = computed(() => {
+  private readonly onPhilippines = computed(() => {
     const url = this.router.lastSuccessfulNavigation()?.finalUrl?.toString() ?? '/';
-    return /^\/ph([/?#]|$)/.test(url)
-      ? { path: '/ph', fragment: 'accounts' }
-      : { path: '/', fragment: 'assistant' };
+    return /^\/ph([/?#]|$)/.test(url);
   });
+
+  /** Features opens the ones on the page being read: pesos stay with pesos. */
+  readonly features = computed(() =>
+    this.onPhilippines()
+      ? { path: '/ph', fragment: 'accounts' }
+      : { path: '/', fragment: 'assistant' },
+  );
+
+  readonly storeLink = computed(() =>
+    appStoreLink(this.onPhilippines() ? 'fimono-ph' : 'fimono-web'),
+  );
 }

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { APP } from '../../app-info';
+import { APP, appStoreLink } from '../../app-info';
 import { Reveal } from '../../directives/reveal';
 import { Seo } from '../../services/seo';
 
@@ -11,6 +11,7 @@ import { Seo } from '../../services/seo';
 })
 export class Philippines {
   readonly app = APP;
+  readonly storeLink = appStoreLink('fimono-ph');
 
   readonly facts = ['No ads', 'No bank login', 'Data stays on your iPhone', 'Free to start'];
 

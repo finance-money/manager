@@ -1,6 +1,6 @@
 import { Component, afterNextRender, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { APP } from '../../app-info';
+import { APP, appStoreLink } from '../../app-info';
 import { Reveal } from '../../directives/reveal';
 import { Seo, SITE_URL } from '../../services/seo';
 
@@ -26,6 +26,7 @@ interface Faq {
 })
 export class Home {
   readonly app = APP;
+  readonly storeLink = appStoreLink('fimono-web');
 
   /** Offers the peso page to devices on Philippine time. No IP lookup. */
   readonly showsPhilippinesLink = signal(false);

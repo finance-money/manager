@@ -12,7 +12,7 @@
         {{ app.shortName }} keeps your spending, budgets, and net worth in one place. Log a day’s expenses by typing one sentence.
       </p>
       <div class="hero-actions">
-        <a class="app-store-badge app-store-badge--lg" [href]="app.appStoreUrl" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
+        <a class="app-store-badge app-store-badge--lg" [href]="storeLink" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
           <img src="badges/app-store.svg" alt="Download on the App Store" width="160" height="54" />
         </a>
         <span class="hero-note">iPhone & iPad · Free</span>
@@ -117,7 +117,7 @@
   <section class="cta" reveal>
     <img src="app-icon.webp" alt="" width="72" height="72" />
     <h2>Start tracking today</h2>
-    <a class="app-store-badge app-store-badge--lg" [href]="app.appStoreUrl" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
+    <a class="app-store-badge app-store-badge--lg" [href]="storeLink" target="_blank" rel="noopener" aria-label="Download {{ app.name }} on the App Store">
       <img src="badges/app-store.svg" alt="Download on the App Store" width="160" height="54" />
     </a>
   </section>
